@@ -1,0 +1,1596 @@
+# Each text: id, text (up to 1000 characters), errors (real errors) and traps (intentional/didactic errors).
+# errors[].original: exact excerpt containing the error. If it occurs more than once in the text, set 'line'.
+# errors[].correction: a string or a list of accepted corrections.
+# errors[].type: spelling | grammar | agreement | accent | punctuation | capitalization | word_choice | other
+# traps: excerpts that are wrong on purpose and must NOT be flagged.
+
+- id: 01-present-simple-third-person
+  text: |-
+    Present Simple: terceira pessoa do singular
+
+    No Present Simple, quando o sujeito é he, she ou it, o verbo ganha -s ou -es. Na negativa, usamos doesn't em vez de don't.
+
+    ❌ She don't like coffee.
+    ✅ She doesn't like coffee.
+
+    ❌ He go to work by bus.
+    ✅ He goes to work by bus.
+
+    Muitos alunos esquecem essa regra porque em portugues o verbo também muda, mas de um jeito diferente. Preste atenção especial aos verbos terminados em -o, -sh, -ch e -x: watch vira watches, e go vira gos.
+
+    Exercício: complete com a forma correta.
+    1. My brother ___ (play) soccer every weekend.
+    2. It ___ (rain) a lot in April.
+  errors:
+    - { original: "portugues", correction: "português", type: accent }
+    - { original: "gos", correction: "goes", type: spelling }
+  traps: ["She don't like coffee", "He go to work"]
+
+- id: 02-first-week-london
+  text: |-
+    My First Week in London
+
+    Last month I moved to London to study English. The first few days were difficult because everything was new. I didn't know how to use the Underground, and I got lost twice on my way to school.
+
+    My host family, the Parkers, are very kind. Mrs. Parker cooks dinner every evening, and her husband always asks me about my classes. They have two children, Emily and Jack, who love playing video games with me.
+
+    On Saturday, we visited the British Museum. I was surprised that entry was free. We spent the whole afternoon there, and I took hundreds of photos.
+
+    Now I feel more confident. I can order food, ask for directions and even make small talk with my classmates. I still make mistakes, but my teacher says that's part of learning.
+
+- id: 03-day-at-the-beach
+  text: |-
+    A Day at the Beach
+
+    Last summer, my family and I went to the beach for a weekend. We left home very early becuase the traffic is always terrible on Saturdays. When we arrived, the sun was already shinning and the sand was hot.
+
+    My little sister wanted to build a sand castle, so my father helped her. My mother and I went swimming. The water were cold at first, but after a few minutes it felt great.
+
+    In the afternoon we ate fish and chips at a small restaurant near the pier. The waiter was very friendly and he recomended the chocolate ice cream for dessert. It was delicious!
+
+    We came back home on Sunday night. Everyone was tired, but happy. I hope we can go their again next year.
+  errors:
+    - { original: "becuase", correction: "because", type: spelling }
+    - { original: "shinning", correction: "shining", type: spelling }
+    - { original: "water were", correction: "water was", type: agreement }
+    - { original: "recomended", correction: "recommended", type: spelling }
+    - { original: "go their", correction: "go there", type: word_choice }
+
+- id: 04-false-friends
+  text: |-
+    Falsos cognatos: cuidado com eles!
+
+    Falsos cognatos são palavras que parecem com o portugues, mas tem significados diferentes. Veja alguns exemplos clássicos:
+
+    - "Pretend" não significa "pretender", e sim "fingir".
+    - "Actually" não quer dizer "atualmente", mas "na verdade".
+    - "Push" significa "empurrar", e não "puxar".
+    - "Library" é "biblioteca", e não "livraria" (que em inglês é bookstore).
+
+    Um erro comum é dizer "I pretend to travel next year" querendo dizer que pretende viajar. O correto seria "I intend to travel next year".
+
+    Dica: sempre que uma palavra parecer óbvia demais, desconfie e consulte um dicionário.
+  errors:
+    - { original: "portugues", correction: "português", type: accent }
+    - { original: "mas tem", correction: "mas têm", type: accent }
+  traps: ["I pretend to travel next year"]
+
+- id: 05-articles-a-an
+  text: |-
+    Artigos indefinidos: a ou an?
+
+    Em inglês, usamos "a" antes de palavras que começam com som de consoante e "an" antes de palavras que começam com som de vogal. O que importa é o som, não a letra.
+
+    Exemplos:
+    - a book, a car, a university (university começa com som de "iu")
+    - an apple, an egg, an hour (o h de hour não é pronunciado)
+
+    Repare que "a hour" e "an university" estão errados, mesmo que pareçam seguir a regra da letra.
+
+    Exercício: escolha a ou an.
+    1. ___ umbrella
+    2. ___ European country
+    3. ___ honest man
+  traps: ["a hour", "an university"]
+
+- id: 06-email-meeting
+  text: |-
+    Subject: Meeting next week
+
+    Hi Sarah,
+
+    I hope your doing well. I'm writting to confirm our meeting on Tuesday at 10 a.m. Could you please send me the agenda before the meeting? I want to prepare some questions about the new project.
+
+    Also, I wanted to let you know that I have already finished the report you asked for. I will bring a printed copy, but I can also send it by email if you prefer.
+
+    If the time doesn't work for you, just let me know and we can find a another slot. I'm available on Wednesday and Thursday afternoon too.
+
+    Looking forward to see you.
+
+    Best regards,
+    Carlos
+  errors:
+    - { original: "your doing", correction: "you're doing", type: word_choice }
+    - { original: "writting", correction: "writing", type: spelling }
+    - { original: "a another", correction: "another", type: grammar }
+    - { original: "to see you", correction: "to seeing you", type: grammar }
+
+- id: 07-look-forward-to
+  text: |-
+    Look forward to + verbo com -ing
+
+    A expressão "look forward to" significa "estar ansioso por" ou "aguardar com expectativa". O detalhe que confunde muitos alunos é que o "to" aqui é uma preposição, e não parte do infinitivo. Por isso, o verbo que vem depois deve estar na forma -ing.
+
+    Errado: I look forward to meet you.
+    Certo: I look forward to meeting you.
+
+    Errado: We are looking forward to hear from you.
+    Certo: We are looking forward to hearing from you.
+
+    Outras expressões que segue a mesma lógica são "be used to" e "get used to". Por exemplo: I'm used to wake up early. Isso significa "estou acostumado a acordar cedo".
+  errors:
+    - { original: "segue a mesma", correction: "seguem a mesma", type: agreement }
+    - { original: "used to wake up", correction: "used to waking up", type: grammar }
+  traps: ["I look forward to meet you", "looking forward to hear from you"]
+
+- id: 08-history-of-coffee
+  text: |-
+    The History of Coffee
+
+    Coffee is one of the most popular drinks in the world. According to legend, it was discovered in Ethiopia by a goat herder named Kaldi, who noticed that his goats became very energetic after eating the berrys of a certain plant.
+
+    From Ethiopia, coffee spread to Yemen and then to the rest of the Arab world. By the 16th century, coffee houses were common in cities like Cairo and Istanbul. People gathered there to talk, listen to music and play chess.
+
+    Coffee arrived in Europe in the 17th century. At first, some people was suspicious of it and called it "the bitter invention of Satan". However, it quickly became fashionable, and coffee houses opened in London, Paris and Vienna.
+
+    Today, Brazil is the largest coffee producer in the world, and millions of people depends on coffee for their living.
+  errors:
+    - { original: "berrys", correction: "berries", type: spelling }
+    - { original: "people was", correction: "people were", type: agreement }
+    - { original: "people depends", correction: "people depend", type: agreement }
+
+- id: 09-phrasal-verbs-get
+  text: |-
+    Phrasal verbs com "get"
+
+    Os phrasal verbs são verbos acompanhados de uma partícula que muda o seu significado. O verbo "get" é um dos mais versáteis da lingua inglesa. Veja alguns exemplos:
+
+    - get up: levantar-se (I get up at 7 every day.)
+    - get along with: dar-se bem com (She gets along with her coworkers.)
+    - get over: superar (It took him months to get over the breakup.)
+    - get by: virar-se, sobreviver (I can get by with my basic Spanish.)
+
+    Apesar de os phrasal verbs parecerem difíceis, a melhor forma de aprendê-los é atravéz do contexto. Em vez de decorar listas, tente ler textos e ver series em inglês, prestando atenção em como esses verbos são usados.
+
+    Haviam muitos alunos na última turma que só decoravam listas, e eles esqueciam tudo depois de uma semana.
+  errors:
+    - { original: "lingua", correction: "língua", type: accent }
+    - { original: "atravéz", correction: "através", type: spelling }
+    - { original: "series", correction: "séries", type: accent }
+    - { original: "Haviam", correction: "Havia", type: agreement }
+
+- id: 10-error-correction-exercise
+  text: |-
+    Error Correction Exercise
+
+    Each sentence below contains one mistake. Find it and rewrite the sentence correctly.
+
+    1. I am agree with you.
+    2. She has 25 years.
+    3. We discussed about the problem yesterday.
+    4. He explained me the rules.
+    5. I didn't went to the party.
+    6. My sister is more taller than me.
+
+    When you finish, compare you answers with a partner and discuss why each sentence is wrong. Remember that many of these mistakes happen because of direct translation from Portuguese.
+  errors:
+    - { original: "compare you answers", correction: "compare your answers", type: word_choice }
+  traps: ["I am agree", "has 25 years", "discussed about", "explained me", "didn't went", "more taller"]
+
+- id: 11-pronunciation
+  text: |-
+    Pronúncia: palavras que os brasileiros erram
+
+    Algumas palavras em inglês têm uma pronúncia bem diferente da escrita. Veja como elas soam:
+
+    - comfortable: soa como "CUMF-ter-bul", e não "com-for-TÊI-bol"
+    - vegetable: soa como "VEDJ-tâ-bul"
+    - Wednesday: soa como "UENZ-dei", o primeiro d é mudo
+    - recipe: soa como "RÉ-si-pi", com três sílabas
+
+    É normal estranhar no começo. Uma boa estrategia é ouvir podcasts e repetir as frases em voz alta. Com o tempo, seu ouvido se acostuma e a pronúncia fica mais natural.
+
+    Lembre-se: errar faz parte do processo, então não tenha vergonha de pratica!
+  errors:
+    - { original: "estrategia", correction: "estratégia", type: accent }
+    - { original: "de pratica", correction: ["de praticar", "da prática"], type: grammar }
+  traps: ["CUMF-ter-bul", "com-for-TÊI-bol", "VEDJ-tâ-bul", "UENZ-dei", "RÉ-si-pi"]
+
+- id: 12-lost-wallet
+  text: |-
+    The Lost Wallet
+
+    Yesterday morning, Tom was walking to the bus stop when he noticed a brown wallet on the sidewalk. He picked it up and opened it. Inside, he found a driver's license, two credit cards and almost three hundred dollars in cash.
+
+    Tom thinked about keeping the money for a second, but he knew it was wrong. He decided to find the owner. The address on the license was only a few blocks away, so he walk there immediately.
+
+    An old woman opened the door. When Tom showed her the wallet, she started to cry. "I've been looking for it everywhere!" she said. She tried to give him a reward, but Tom refused.
+
+    That night, he told the story to his parents. They was very proud of him.
+  errors:
+    - { original: "thinked", correction: "thought", type: grammar }
+    - { original: "he walk there", correction: "he walked there", type: grammar }
+    - { original: "They was", correction: "They were", type: agreement }
+
+- id: 13-comparatives
+  text: |-
+    Comparativos e superlativos
+
+    Para adjetivos curtos (uma sílaba), acrescentamos -er no comparativo e -est no superlativo:
+    - tall → taller → the tallest
+    - cheap → cheaper → the cheapest
+
+    Para adjetivos longos (três sílabas ou mais), usamos more e the most:
+    - expensive → more expensive → the most expensive
+    - beautiful → more beautiful → the most beautiful
+
+    Alguns adjetivos são irregulares e precisam ser memorizados:
+    - good → better → the best
+    - bad → worse → the worst
+    - far → farther → the farest
+
+    Cuidado para não misturar as duas formas. Dizer "more cheaper" é um erro bastante comum entre estudantes brasileiros.
+  errors:
+    - { original: "the farest", correction: ["the farthest", "the furthest"], type: grammar }
+  traps: ["more cheaper"]
+
+- id: 14-quarterly-results
+  text: |-
+    Quarterly Results Summary
+
+    Our company had a strong third quarter. Revenue grew by 12 percent compared to the same period last year, mainly due to the launch of our new mobile app. The marketing team did an excelent job promoting the app on social media.
+
+    However, we also faced some challenges. Shipping costs increased significantly, and two of our main suppliers delayed their deliveries. As a result, some customers had to wait more then two weeks to receive their orders.
+
+    For the next quarter, we plan to focus on three priorities: reducing costs, improving customer service and expanding to new markets in south america.
+
+    We would like to thank all employees for they hard work and dedication.
+  errors:
+    - { original: "excelent", correction: "excellent", type: spelling }
+    - { original: "more then", correction: "more than", type: word_choice }
+    - { original: "south america", correction: "South America", type: capitalization }
+    - { original: "they hard work", correction: "their hard work", type: word_choice }
+
+- id: 15-for-since
+  text: |-
+    For ou since?
+
+    Os dois são usados com o Present Perfect para falar de algo que começou no passado e continua até agora, mas a diferença entre eles é simples:
+
+    - For indica a duração: for two years, for a long time, for three months.
+    - Since indica o ponto de partida: since 2015, since Monday, since I was a child.
+
+    Exemplos:
+    I have lived here for ten years.
+    She has worked at the bank since 2019.
+
+    Um erro muito comum entre brasileiros é traduzir "faz dez anos que moro aqui" ao pé da letra. Por isso a gente ouvimos frases como "I live here since ten years", que está duplamente errada.
+
+    Fazem muitos anos que essa confusão existe, e é por isso que vale a pena praticar bastante.
+  errors:
+    - { original: "a gente ouvimos", correction: ["a gente ouve", "nós ouvimos"], type: agreement }
+    - { original: "Fazem muitos anos", correction: "Faz muitos anos", type: agreement }
+  traps: ["I live here since ten years"]
+
+- id: 16-informal-english
+  text: |-
+    Informal English: gonna, wanna and gotta
+
+    In spoken English, especially in American English, people often contract some common expressions:
+
+    - going to → gonna: "I'm gonna call you later."
+    - want to → wanna: "Do you wanna grab a coffee?"
+    - got to → gotta: "I gotta go now."
+
+    These forms are perfectly natural in conversation, songs and films, but they are not appropriate in formal writing. You shouldn't use them in an essay, a job application or an email to your boss.
+
+    Note that British and American spelling can also differ. Words like colour, favourite and centre are correct in British English, while Americans write color, favorite and center.
+  traps: ["gonna", "wanna", "gotta", "colour", "favourite", "centre"]
+
+- id: 17-travel-budget
+  text: |-
+    Five Tips for Traveling on a Budget
+
+    1. Book your flights in advance. Prices usually go up as the travel date gets closer, so try to buy your tickets at least two months before.
+
+    2. Stay in hostels or guesthouses. They are much cheaper then hotels and you can meet people from all over the world.
+
+    3. Eat like a local. Street food is often delicious and costs a fraction of what you would pay in a tourist restaurant.
+
+    4. Use public transportation. Buses and trains are usualy cheaper than taxis, and they give you a better idea of how locals live.
+
+    5. Don't forget travel insurance. It may seem like an unecessary expense, but it can save you a lot of money if something go wrong.
+  errors:
+    - { original: "cheaper then", correction: "cheaper than", type: word_choice }
+    - { original: "usualy", correction: "usually", type: spelling }
+    - { original: "unecessary", correction: "unnecessary", type: spelling }
+    - { original: "something go wrong", correction: "something goes wrong", type: agreement }
+
+- id: 18-there-is-there-are
+  text: |-
+    There is e there are
+
+    Usamos "there is" e "there are" para dizer que algo existe ou está em algum lugar. É o equivalente ao nosso "há" ou "tem".
+
+    - There is é usado com substantivos no singular ou incontáveis: There is a cat on the sofa. There is some milk in the fridge.
+    - There are é usado com substantivos no plural: There are three books on the table.
+
+    No passado, a regra é a mesma: there was e there were.
+
+    Os alunos costuma confundir "there" com "their", que é um pronome possessivo. Embora o som seja parecido, o significado é completamente diferente. Também é comum ver a forma "there have", que é uma tradução literal de "tem" e não existe nesse sentido.
+
+    Na duvida, lembre-se: se for possível trocar por "há", use there is ou there are.
+  errors:
+    - { original: "costuma confundir", correction: "costumam confundir", type: agreement }
+    - { original: "duvida", correction: "dúvida", type: accent }
+  traps: ["there have"]
+
+- id: 19-marie-curie
+  text: |-
+    Marie Curie
+
+    Marie Curie was born in Warsaw, Poland, in 1867. As a young woman, she moved to Paris to study physics and mathematics at the Sorbonne, where she meet Pierre Curie, a French physicist. They got married in 1895 and worked together on research on radioactivity.
+
+    In 1903, Marie and Pierre shared the Nobel Prize in Physics with Henri Becquerel. Marie was the first woman to win a Nobel Prize. Eight years later, she won a second one, this time in Chemistry, for discovering the elements polonium and radium.
+
+    Sadly, Pierre died in an acident in 1906. Marie continued her work and became the first female professor at the University of Paris. She died in 1934 because of a illness caused by long exposure to radiation.
+
+    Her discoveries changed science forever, and she remains an inspiration for scientists all over the world.
+  errors:
+    - { original: "she meet", correction: "she met", type: grammar }
+    - { original: "acident", correction: "accident", type: spelling }
+    - { original: "a illness", correction: "an illness", type: grammar }
+
+- id: 20-modal-verbs
+  text: |-
+    Modal verbs: can, could e should
+
+    Os verbos modais são verbos auxiliares que expressam habilidade, possibilidade, permissão ou conselho. Eles têm algumas características especiais:
+
+    1. Não recebem -s na terceira pessoa: she can, e não she cans.
+    2. São seguidos do verbo no infinitivo sem "to": I should study, e não I should to study.
+    3. Não usam do/does nas perguntas: Can you help me?
+
+    Exemplos:
+    - Can (habilidade no presente): I can swim very well.
+    - Could (habilidade no passado ou pedido educado): Could you open the window, please?
+    - Should (conselho): You should see a doctor.
+
+    Lembre-se de que "could" também pode indicar uma possibilidade: It could rain later.
+  traps: ["she cans", "I should to study"]
+
+- id: 21-complaint-letter
+  text: |-
+    Dear Customer Service,
+
+    I am writing to complain about a product I bought from your website on March 3rd. I ordered a pair of running shoes, size 42, but the package I received contained a size 38.
+
+    I contacted your support team twice, but nobody have answered my messages yet. This is very frustrating, specially because I need the shoes for a race next month.
+
+    I would apreciate it if you could send me the correct size as soon as possible or give me a full refund. I have attached a photo of the receipt and the shoes for you're reference.
+
+    I look forward to hearing from you.
+
+    Yours faithfully,
+    Ana Souza
+  errors:
+    - { original: "nobody have", correction: "nobody has", type: agreement }
+    - { original: "specially", correction: "especially", type: word_choice }
+    - { original: "apreciate", correction: "appreciate", type: spelling }
+    - { original: "you're reference", correction: "your reference", type: word_choice }
+
+- id: 22-present-perfect-simple-past
+  text: |-
+    Present Perfect x Simple Past
+
+    Essa é uma das maiores dificuldades dos estudantes brasileiros, porque em português usamos o mesmo tempo verbal para as duas situações.
+
+    Use o Simple Past quando a ação aconteceu em um momento definido do passado:
+    I visited Paris in 2018.
+
+    Use o Present Perfect quando o momento não é importante ou não foi mencionado, ou quando a ação tem relação com o presente:
+    I have visited Paris twice.
+    She has lost her keys, so she can't get in.
+
+    Repare que frases como "I have visited Paris in 2018" estão erradas, por que o tempo está definido.
+
+    Palavras como yesterday, last week e ago geralmente pede o Simple Past, enquanto ever, never, already e yet aparecem muito com o Present Perfect.
+  errors:
+    - { original: "por que o tempo", correction: "porque o tempo", type: spelling }
+    - { original: "geralmente pede", correction: "geralmente pedem", type: agreement }
+  traps: ["I have visited Paris in 2018"]
+
+- id: 23-why-sleep
+  text: |-
+    Why Do We Need Sleep?
+
+    Scientists still don't fully understand why we sleep, but they know it's essential for our health. During sleep, the brain organizes memories, repairs cells and removes waste products that accumulate during the day.
+
+    Adults needs between seven and nine hours of sleep per night. Teenagers need even more. However, studies show that most people sleeps less than they should, especially because of smartphones and other screens.
+
+    Not getting enough sleep can effect your mood, your concentration and even your immune system. In the long term, it is associated with a higher risk of diseases like diabetes and heart problems.
+
+    The good news is that small changes can make a big diference. Try going to bed at the same time every night and avoid screens at least an hour before sleeping.
+  errors:
+    - { original: "Adults needs", correction: "Adults need", type: agreement }
+    - { original: "people sleeps", correction: "people sleep", type: agreement }
+    - { original: "effect", correction: "affect", type: word_choice }
+    - { original: "diference", correction: "difference", type: spelling }
+
+- id: 24-correct-the-sentences
+  text: |-
+    Exercício: corrija as frases
+
+    As frases abaixo foram escritas por alunos do nível básico. Cada uma tem um erro. Identifique o erro e reescreva a frase de forma correta.
+
+    a) She can sings very well.
+    b) I have a doubt about the homework.
+    c) They goes to school by bike.
+    d) Where you live?
+
+    Depois de corrigir, explique com suas palavras qual regra foi quebrada em cada caso. Esse tipo de exercicio ajuda a fixar as regras e desenvolver a atenção aos detalhes.
+
+    Atenção: a frase b) é polêmica. Muitos professores aceitam "doubt" nesse contexto, mas o mais natural seria "question".
+  errors:
+    - { original: "exercicio", correction: "exercício", type: accent }
+  traps: ["can sings", "have a doubt", "They goes", "Where you live"]
+
+- id: 25-ecobottle
+  text: |-
+    EcoBottle 750 ml
+
+    Stay hydrated wherever you go with the EcoBottle, a reusable stainless steel bottle designed for everyday use. Its double-wall insulation keeps drinks cold for up to 24 hours and hot for up to 12 hours.
+
+    Features:
+    - Made from food-grade stainless steel
+    - Leak-proof lid with a carrying handle
+    - Fits most car cup holders
+    - Free from BPA and other harmful chemicals
+
+    The EcoBottle is dishwasher safe, but we recommend washing it by hand to keep the colour looking new for longer. Available in five colours: black, white, ocean blue, forest green and sunset orange.
+
+    By choosing a reusable bottle, you help reduce plastic waste and protect our oceans.
+  traps: ["colour"]
+
+- id: 26-make-or-do
+  text: |-
+    Make ou do?
+
+    Os dois verbos podem ser traduzidos como "fazer", mas são usados em contextos diferente.
+
+    Usamos "do" para tarefas, trabalhos e atividades em geral:
+    - do homework, do the dishes, do exercise, do a favor
+
+    Usamos "make" quando criamos ou produzimos algo:
+    - make a cake, make a mistake, make money, make a decision
+
+    Exemplos corretos:
+    - I need to do my homework before dinner.
+    - She made a lot of mistakes in the exam.
+    - Can you make me a favor?
+
+    Não existe uma regra perfeita, então a melhor estratégia é aprender as combinações mais comuns, que os linguistas chamam de collocations.
+  errors:
+    - { original: "contextos diferente", correction: "contextos diferentes", type: agreement }
+    - { original: "make me a favor", correction: "do me a favor", type: word_choice }
+
+- id: 27-new-library
+  text: |-
+    City Opens New Public Library
+
+    The city of Riverside opened its new public library last Friday. The building, which cost around 15 million dollars, has three floors, a café and a large area for children.
+
+    "We wanted to create a space where everyone feel welcome," said Mayor Linda Hayes during the opening ceremony. More than two thousand people visited the library on the first day.
+
+    The library has over 80,000 books, as well as computers, study rooms and a recording studio that residents can use for free. It's opening hours are from 8 a.m. to 10 p.m., seven days a week.
+
+    Local students are especially excited. "Before, I had to take two buses to find a quiet place to study," said Lucas Martins, 17. "Now I can walk hear in five minutes."
+  errors:
+    - { original: "everyone feel", correction: "everyone feels", type: agreement }
+    - { original: "It's opening", correction: "Its opening", type: word_choice }
+    - { original: "walk hear", correction: "walk here", type: word_choice }
+
+- id: 28-study-habit
+  text: |-
+    Como criar o hábito de estudar inglês
+
+    Muitas pessoas começam a estudar inglês cheias de motivação, mas desistem depois de algumas semanas. O segredo não é estudar muitas horas por dia, mais estudar um pouco todos os dias.
+
+    Aqui vão algumas dicas que funciona para a maioria dos alunos:
+
+    1. Defina um horário fixo. Pode ser de manhã, antes do trabalho, ou a noite, antes de dormir.
+    2. Comece com sessões curtas, de 15 ou 20 minutos.
+    3. Use aplicativos e séries para tornar o estudo mais divertido.
+    4. Anote as palavras novas num caderno e revise-as toda semana.
+
+    Não se cobre demais. Mais importante do que a quantidade é a constância, e cada pequeno progresso merece ser comemorado. Com o tempo, você vai perceber que entende muito mais do que imaginava.
+  errors:
+    - { original: "mais estudar", correction: "mas estudar", type: word_choice }
+    - { original: "dicas que funciona", correction: "dicas que funcionam", type: agreement }
+    - { original: "ou a noite", correction: "ou à noite", type: accent }
+
+- id: 29-at-the-restaurant
+  text: |-
+    At the Restaurant
+
+    Waiter: Good evening! Do you have a reservation?
+    Customer: Yes, a table for two under the name Silva.
+    Waiter: Right this way, please. Here are your menus. Can I get you something to drink?
+    Customer: I'd like a glass of orange juice, and my wife would like a sparkling water.
+    Waiter: Of course. Are you ready to order, or do you need a few more minutes?
+    Customer: I think we're ready. I'll have the grilled chicken with vegetables, and she'll have the salmon.
+    Waiter: Excelent choice. How would you like your chicken cooked?
+    Customer: Well done, please. And could we have some bread while we wait?
+    Waiter: Sure. I'll bring it right away.
+
+    Later...
+
+    Customer: Excuse me, could we have the bill, please? Everything were delicious.
+  errors:
+    - { original: "Excelent", correction: "Excellent", type: spelling }
+    - { original: "Everything were", correction: "Everything was", type: agreement }
+
+- id: 30-its-or-its
+  text: |-
+    It's ou its?
+
+    Essas duas formas confunde até falantes nativos.
+
+    - It's é a contração de "it is" ou "it has": It's raining. It's been a long day.
+    - Its é um pronome possessivo, como "dele" ou "dela" para coisas e animais: The dog wagged its tail.
+
+    Uma dica simples: se você conseguir trocar por "it is" ou "it has", use o apóstrofo. Caso contrário, use its sem apóstrofo.
+
+    Errado: The company changed it's logo.
+    Certo: The company changed its logo.
+
+    Errado: Its very cold today.
+    Certo: It's very cold todya.
+
+    Faça o teste com as próximas frases que você escrever e verá que a regra funciona sempre.
+  errors:
+    - { original: "confunde", correction: "confundem", type: agreement }
+    - { original: "todya", correction: "today", type: spelling }
+  traps: ["changed it's logo", "Its very cold today"]
+
+- id: 31-climate-cities
+  text: |-
+    Climate Change and Cities
+
+    Cities are responsible for more than 70 percent of global carbon emissions. As urban populations continues to grow, governments are looking for ways to make cities more sustainable.
+
+    One of the most effective strategies is investing in public transport. When people leave their cars at home and take the train or the bus, emissions fall dramatically. Cities like Copenhagen and Amsterdam has also invested heavily in cycling infrastructure, and today a large part of their residents cycle to work.
+
+    Green spaces are another important factor. Parks and trees help to reduce temperatures, absorb carbon dioxide and improve the quality of life of the residents.
+
+    Of course, these changes requires money and political will. But the cost of doing nothing could be much higher.
+  errors:
+    - { original: "populations continues", correction: "populations continue", type: agreement }
+    - { original: "Amsterdam has also", correction: "Amsterdam have also", type: agreement }
+    - { original: "changes requires", correction: "changes require", type: agreement }
+
+- id: 32-much-many
+  text: |-
+    Much ou many?
+
+    Ambos significam "muito", mas são usados com tipos diferentes de substantivos.
+
+    - Many é usado com substantivos contáveis no plural: many books, many people, many friends.
+    - Much é usado com substantivos incontáveis: much water, much time, much money.
+
+    Nas perguntas, usamos how many e how much:
+    - How many brothers do you have?
+    - How much sugar do you want in your coffee?
+
+    Em frases afirmativas, os falantes nativos costumam preferir "a lot of", que funciona com os dois tipos: a lot of books, a lot of time.
+
+    Atenção: "informations" e "advices" não existem em inglês, porque information e advice são incontáveis. O certo é dizer "much information" ou "a lot of advice".
+  traps: ["informations", "advices"]
+
+- id: 33-cover-letter
+  text: |-
+    Dear Hiring Manager,
+
+    I am writing to apply for the position of Junior Data Analyst at Brightwave. I recently graduated in Statistics from the University of São Paulo, and I believe my skills and experience make me a strong candidate for this role.
+
+    During my last year at university, I did a internship at a retail company, where I analysed sales data and created weekly reports for the management team. This experience teached me how to communicate complex information in a simple way.
+
+    I am proficient in Python, SQL and Excel, and I have a good knowledge of data visualisation tools such as Power BI. I am also a fast learner and enjoy working in a team.
+
+    I would welcome the oportunity to discuss how I can contribute to your company. Thank you for you time and consideration.
+
+    Sincerely,
+    Pedro Almeida
+  errors:
+    - { original: "a internship", correction: "an internship", type: grammar }
+    - { original: "teached", correction: "taught", type: grammar }
+    - { original: "oportunity", correction: "opportunity", type: spelling }
+    - { original: "for you time", correction: "for your time", type: word_choice }
+  traps: ["analysed", "visualisation"]
+
+- id: 34-assist
+  text: |-
+    Cuidado com o verbo "assist"
+
+    Muitos alunos usam "assist" quando querem dizer "assistir" a um filme ou a uma aula. Em inglês, porém, "assist" significa "ajudar" ou "dar assistência".
+
+    Para assistir à TV ou a filmes, usamos "watch":
+    I watched a great movie last night.
+
+    Para assistir a uma aula, palestra ou evento, usamos "attend":
+    She attends all the lectures on Monday.
+
+    Então, a frase "I assisted the football game" não tem o significado que o aluno imagina. O correto seria "I watched the football game".
+
+    Outro exemplo de uso correto de assist: The nurse assisted the doctor durring the surgery.
+
+    Esse é mais um falso cognato que vale apena memorizar.
+  errors:
+    - { original: "durring", correction: "during", type: spelling }
+    - { original: "vale apena", correction: "vale a pena", type: spelling }
+  traps: ["I assisted the football game"]
+
+- id: 35-job-interview
+  text: |-
+    The Job Interview
+
+    Maria woke up early on Monday. She had a job interview at nine o'clock, and she didn't want to be late. She put on her best suit, drank a cup of coffee and leaved the house at eight.
+
+    The office was on the tenth floor of a modern building downtown. When she arrived, the receptionist asked her to wait in a small room. There was two other candidates there, and they both looked nervous.
+
+    Finally, a tall man called her name. "Good morning, Maria. Please have a seat," he said. The interview lasted almost an hour. He asked her about her previous jobs, her strenghts and her plans for the future.
+
+    A week later, Maria received a phone call. She got the job!
+  errors:
+    - { original: "leaved", correction: "left", type: grammar }
+    - { original: "There was two", correction: "There were two", type: agreement }
+    - { original: "strenghts", correction: "strengths", type: spelling }
+
+- id: 36-do-does
+  text: |-
+    Perguntas com do e does
+
+    No Present Simple, as perguntas é formadas com os auxiliares do e does. Usamos does com he, she e it, e do com os demais pronomes.
+
+    - Do you like pizza?
+    - Does she work here?
+
+    Repare que, quando usamos does, o verbo principal volta para a forma base, sem o -s. Por isso, a frase "Does she works here?" está errada.
+
+    Na negativa, a lógica é a mesma: She doesn't work here.
+
+    Uma razão pela qual os brasileiros erram isso é que no português não existe verbo auxiliar nas perguntas. Basta mudar a entonação: "Você gosta de pizza?"
+
+    Com pratica, essa estrutura se torna automatica.
+  errors:
+    - { original: "perguntas é formadas", correction: "perguntas são formadas", type: agreement }
+    - { original: "pratica", correction: "prática", type: accent }
+    - { original: "automatica", correction: "automática", type: accent }
+  traps: ["Does she works here?"]
+
+- id: 37-cup-of-tea
+  text: |-
+    How to Make a Perfect Cup of Tea
+
+    1. Boil fresh water. Don't use water that has already been boiled, because it has less oxygen and the tea will taste flat.
+    2. Warm the teapot by rinsing it with a little hot water.
+    3. Put one teabag or one teaspoon of loose tea per person in the pot.
+    4. Pour the boiling water over the tea and let it brew for three to five minuts. Black tea need more time than green tea.
+    5. Remove the teabag or strain the leaves. If you leave them to long, the tea becomes bitter.
+    6. Add milk and sugar if you like. In the UK, many people add the milk after the tea, but some prefers to put it first.
+
+    Serve immediatly and enjoy!
+  errors:
+    - { original: "minuts", correction: "minutes", type: spelling }
+    - { original: "Black tea need", correction: "Black tea needs", type: agreement }
+    - { original: "to long", correction: "too long", type: word_choice }
+    - { original: "some prefers", correction: "some prefer", type: agreement }
+    - { original: "immediatly", correction: "immediately", type: spelling }
+
+- id: 38-study-abroad
+  text: |-
+    Vale a pena fazer intercâmbio?
+
+    Fazer um intercâmbio é o sonho de muitos estudantes. Morar em outro país por alguns meses permite praticar o idioma todos os dias, conhecer outras culturas e ganhar independencia.
+
+    Por outro lado, é preciso planejar bem. Os custos com passagem, curso e hospedagem pode ser altos, e nem todo mundo se adapta facilmente a uma rotina longe da família.
+
+    Antes de decidir, converse com pessoas que já fizeram intercâmbio e pesquise bastante sobre o destino. Países como Canadá, Irlanda e Malta são opções populares entre os brasileiros, por que oferecem cursos de qualidade e permitem trabalhar meio período durante os estudos.
+
+    Se não for possível viajar agora, não desanime: existem muitas formas de praticar inglês sem sair de casa.
+  errors:
+    - { original: "independencia", correction: "independência", type: accent }
+    - { original: "pode ser altos", correction: "podem ser altos", type: agreement }
+    - { original: "por que oferecem", correction: "porque oferecem", type: spelling }
+
+- id: 39-email-jake
+  text: |-
+    Hey Jake,
+
+    How's it going? Sorry I didn't reply sooner. I've been super busy with work this week.
+
+    So, about Saturday: I'm gonna be at the stadium around 3 p.m. The game starts at 4, but I wanna get there early to grab some food. Do you wanna come with me or are you meeting us there?
+
+    By the way, did you here that Mike got a new job? He's moving to Chicago next month. We should definately throw him a goodbye party before he leaves. Let me know what you think.
+
+    Also, don't forget to bring you're jacket. The weather forecast says it's gonna be cold and windy.
+
+    See you soon,
+    Rafa
+  errors:
+    - { original: "did you here", correction: "did you hear", type: word_choice }
+    - { original: "definately", correction: "definitely", type: spelling }
+    - { original: "you're jacket", correction: "your jacket", type: word_choice }
+  traps: ["gonna", "wanna"]
+
+- id: 40-prepositions-of-time
+  text: |-
+    Prepositions of Time: in, on, at
+
+    We use "at" for specific times, "on" for days and dates, and "in" for months, years and longer periods.
+
+    - at 7 o'clock, at noon, at night
+    - on Monday, on July 4th, on my birthday
+    - in March, in 2020, in the summer
+
+    Wrong: I was born on 1995.
+    Right: I was born in 1995.
+
+    Wrong: See you in Friday!
+    Right: See you on Friday!
+
+    Wrong: The meeting is on 3 p.m.
+    Right: The meeting is at 3 p.m.
+
+    A common exeption is "in the morning", "in the afternoon" and "in the evening", but "at night". Students often find this confusing, so its a good idea to practise these expressions in context.
+  errors:
+    - { original: "exeption", correction: "exception", type: spelling }
+    - { original: "its a good", correction: "it's a good", type: word_choice }
+  traps: ["born on 1995", "See you in Friday", "is on 3 p.m.", "practise"]
+
+- id: 41-movie-review
+  text: |-
+    Movie Review: The Silent Valley
+
+    The Silent Valley is a slow but beautiful drama about a family of farmers living in the mountains of Montana. The story follows Sarah, a young widow who must decide whether to sell her land or keep fighting to save it.
+
+    The cinematography is breathtaking. Every scene looks like a painting, and the director uses natural light in a very creative way. The actors are also excellent, especially Emma Clarke, who gives the best performance of her career.
+
+    However, the film is to long. At almost three hours, some scenes feel unnecessary, and the second half loses some of it's energy. Some viewers may find the pace boring.
+
+    Despite this problems, The Silent Valley is a moving and memorable film. I would recomend it to anyone who enjoys quiet, character-driven stories.
+  errors:
+    - { original: "to long", correction: "too long", type: word_choice }
+    - { original: "it's energy", correction: "its energy", type: word_choice }
+    - { original: "this problems", correction: "these problems", type: agreement }
+    - { original: "recomend", correction: "recommend", type: spelling }
+
+- id: 42-used-to
+  text: |-
+    Used to: hábitos do passado
+
+    A estrutura "used to" + verbo é usada para falar de hábitos ou situações do passado que não acontecem mais.
+
+    - I used to play soccer every weekend. (Eu costumava jogar futebol todo fim de semana.)
+    - She used to live in Rio. (Ela morava no Rio.)
+
+    Na negativa e na interrogativa, usamos o auxiliar did, e "used" perde o d final:
+    - I didn't use to like vegetables.
+    - Did you use to have long hair?
+
+    Não confunda com "be used to", que significa "estar acostumado com": I'm used to the cold weather.
+
+    Uma curiosidade: na fala, "used to" é pronunciado como "IUS-tu", e o d praticamente desaparece.
+  traps: ["IUS-tu"]
+
+- id: 43-weekend-routine
+  text: |-
+    My Weekend Routine
+
+    On Saturdays I usually wake up late, around ten o'clock. After breakfast, I go to the gym with my best friend, Paula. We have been training together for almost two years, and she always motivate me when I feel lazy.
+
+    In the afternoon, I like to read or watch a movie at home. Sometimes my cousins visits me and we cook something special, like lasagna or homemade pizza.
+
+    On Sundays, I have lunch with my grandparents. My grandmother is a amazing cook, and her chocolate cake is famous in the whole family. In the evening, I prepare my clothes and my bag for the week.
+  errors:
+    - { original: "she always motivate", correction: "she always motivates", type: agreement }
+    - { original: "cousins visits", correction: "cousins visit", type: agreement }
+    - { original: "a amazing", correction: "an amazing", type: grammar }
+
+- id: 44-object-pronouns
+  text: |-
+    Pronomes objeto: me, you, him, her, it, us, them
+
+    Depois de um verbo ou de uma preposição, usamos os pronomes objeto, e não os pronomes sujeito.
+
+    Errado: She called I yesterday.
+    Certo: She called me yesterday.
+
+    Errado: This gift is for he.
+    Certo: This gift is for him.
+
+    Uma dúvida frequente é entre "me" e "I" no final de frases como "between you and me". Muitos nativos dizem "between you and I", mas a forma considerada correta pela gramática tradicional é "between you and me".
+
+    Pratique criando frases sobre sua familia e seus amigos, usando o maximo possível de pronomes diferentes.
+  errors:
+    - { original: "familia", correction: "família", type: accent }
+    - { original: "maximo", correction: "máximo", type: accent }
+  traps: ["She called I yesterday", "is for he.", "between you and I"]
+
+- id: 45-old-lighthouse
+  text: |-
+    The Old Lighthouse
+
+    On a small island near the coast of Maine, there is an old lighthouse that has been guiding ships for more than a century. For many years, a man named Henry lived there alone and took care of the light.
+
+    Every evening, he climbed the narrow stairs to the top of the tower and lit the lamp. During storms, he stayed awake all night, watching the sea and listening to the wind.
+
+    When Henry retired, the lighthouse became automatic, and nobody lived on the island anymore. Today, it is a small museum. Visitors can climb the same stairs and imagine what life was like for the lonely keeper who once lived there.
+
+- id: 46-gerund-infinitive
+  text: |-
+    Verbos seguidos de gerúndio ou infinitivo
+
+    Alguns verbos em inglês pedem o gerúndio (-ing) depois deles, e outros pedem o infinitivo com "to". Não há uma regra lógica, então é preciso memorizar os mais comuns.
+
+    Verbos que pedem gerúndio: enjoy, avoid, finish, mind, suggest.
+    - I enjoy reading before bed.
+    - She finished to write the report.
+
+    Verbos que pedem infinitivo: want, decide, hope, plan, promise.
+    - We decided to stay home.
+    - They hope to see you soon.
+
+    Um erro tipico é dizer "I want going to the beach", em vez de "I want to go to the beach".
+
+    Alguns verbos, como like, love e start, aceitam as duas formas sem grande mudança de sentido.
+  errors:
+    - { original: "finished to write", correction: "finished writing", type: grammar }
+    - { original: "tipico", correction: "típico", type: accent }
+  traps: ["I want going to the beach"]
+
+- id: 47-smartphones-social
+  text: |-
+    Are Smartphones Making Us Less Social?
+
+    Many people believes that smartphones are destroying real conversations. It's common to see families at restaurants where everyone is looking at they're screens instead of talking to each other.
+
+    On the other hand, smartphones also help us stay in touch with friends and relatives who lives far away. Video calls, for example, allow grandparents to see their grandchildren grow up, even when they are in different countries.
+
+    In my opinion, the problem is not the technology itself, but how we use it. If we set some limits, like not using phones during meals, we can enjoy the benefits whitout losing the human connection.
+  errors:
+    - { original: "people believes", correction: "people believe", type: agreement }
+    - { original: "they're screens", correction: "their screens", type: word_choice }
+    - { original: "who lives", correction: "who live", type: agreement }
+    - { original: "whitout", correction: "without", type: spelling }
+
+- id: 48-listening
+  text: |-
+    Como melhorar o listening
+
+    Entender inglês falado é uma das habilidades mais difíceis para os brasileiros. Os nativos falam rápido, juntam palavras e usam muitas expressões informais.
+
+    Algumas dicas que realmente fazem diferença:
+
+    1. Comece com conteúdos feitos para estudantes, com velocidade mais lenta.
+    2. Assista a series com legenda em inglês, e não em português.
+    3. Ouça o mesmo áudio varias vezes. Na primeira, tente entender a ideia geral; nas seguintes, preste atenção aos detalhes.
+    4. Faça ditados: escute uma frase, pause e escreva exatamente o que ouviu.
+
+    Não fique frustrado se não entender tudo no inicio. Isso é completamente normal e acontece com todo mundo.
+  errors:
+    - { original: "series", correction: "séries", type: accent }
+    - { original: "varias", correction: "várias", type: accent }
+    - { original: "inicio", correction: "início", type: accent }
+
+- id: 49-job-ad
+  text: |-
+    We're Hiring: Customer Support Assistant
+
+    GreenLeaf Foods is looking for a friendly and organised Customer Support Assistant to join our team in Manchester.
+
+    Responsibilities:
+    - Answer customer questions by phone, email and chat
+    - Process orders, returns and refunds
+    - Work closely with the logistics team to solve delivery problems
+
+    Requirements:
+    - Excellent communication skills in English; Spanish is a plus
+    - At least one year of experiense in customer service
+    - Ability to work under pressure and meet deadlines
+
+    We offer a competitive salary, flexible working hours and 25 days of paid holiday per year. If you are interested, please send your CV and a short cover letter to jobs@greenleaf.co.uk before the 30th of June.
+
+    We look forward to hear from you!
+  errors:
+    - { original: "experiense", correction: "experience", type: spelling }
+    - { original: "to hear from you", correction: "to hearing from you", type: grammar }
+  traps: ["organised"]
+
+- id: 50-question-tags
+  text: |-
+    Question tags
+
+    Question tags são aquelas perguntinhas no final da frase, como o nosso "né?" ou "não é?". A regra básica é: se a frase é afirmativa, a tag é negativa, e vice-versa.
+
+    - You're Brazilian, aren't you?
+    - She doesn't eat meat, does she?
+    - They went to the party, didn't they?
+    - He can swim, can he?
+
+    Repare que o auxiliar da tag é sempre o mesmo da frase principal. Se não houver auxiliar, usamos do, does ou did.
+
+    Uma excessão famosa é "I am", cuja tag é "aren't I?": I'm late, aren't I?
+
+    Na fala, a entonação muda o sentido. Quando a voz sobe, é uma pergunta real; quando desce, a pessoa só espera confirmação.
+  errors:
+    - { original: "can he?", correction: "can't he?", type: grammar }
+    - { original: "excessão", correction: "exceção", type: spelling }
+
+- id: 51-pancakes
+  text: |-
+    Easy Pancakes
+
+    Ingredients:
+    - 1 cup of flour
+    - 2 tablespoons of sugar
+    - 1 egg
+    - 1 cup of milk
+    - 2 tablespoons of melted butter
+    - A pinch of salt
+
+    Method:
+    1. Mix the flour, the sugar and the salt in a large bowl.
+    2. In another bowl, beat the egg and add the milk and the butter.
+    3. Pour the wet ingredients into the dry ones and mix until smooth. Don't worry if there is a few small lumps.
+    4. Heat a non-stick pan over medium heat. Pour about a quarter cup of batter for each pancake.
+    5. Cook until bubbles appears on the surface, then flip and cook for another minute.
+
+    Serve with honey, fruit or maple syrup. This recipe make about eight pancakes, enough for two hungry peoples.
+  errors:
+    - { original: "there is a few", correction: "there are a few", type: agreement }
+    - { original: "bubbles appears", correction: "bubbles appear", type: agreement }
+    - { original: "recipe make", correction: "recipe makes", type: agreement }
+    - { original: "peoples", correction: "people", type: grammar }
+
+- id: 52-first-conditional
+  text: |-
+    First Conditional
+
+    Usamos o First Conditional para falar de situações possíveis no futuro e suas consequências. A estrutura é:
+
+    If + Simple Present, will + verbo
+
+    - If it rains tomorrow, we will stay at home.
+    - If you study hard, you will pass the exam.
+
+    A oração com "if" pode vir no começo ou no final da frase. Quando vem no começo, usamos vírgula: If I have time, I will call you. Quando vem no final, a vírgula não é necessária: I will call you if I have time.
+
+    Um erro muito comum é usar "will" nas duas partes, como em "If it will rain, we will stay at home". Em inglês, depois de "if", usamos o presente, mesmo falando do futuro.
+  traps: ["If it will rain"]
+
+- id: 53-letter-to-lucy
+  text: |-
+    Dear Lucy,
+
+    I'm sorry I haven't written for so long. The last few months has been crazy! As you know, we moved to a new apartment in September, and I started a new job at the same time.
+
+    The new place is great. It's bigger then our old one and it has a small balcony where I can grow herbs and flowers. The only problem is the neighbours upstairs, who have a very noisy dog.
+
+    My new job is challenging, but I'm learning a lot. My boss is very patient and my colleagues are friendly. We often go out for lunch together on Fridays.
+
+    When are you coming to visit? You can stay with us as long as you want. Write back soon and tell me all you're news!
+
+    Love,
+    Bia
+  errors:
+    - { original: "months has been", correction: "months have been", type: agreement }
+    - { original: "bigger then", correction: "bigger than", type: word_choice }
+    - { original: "you're news", correction: "your news", type: word_choice }
+  traps: ["neighbours"]
+
+- id: 54-adjective-position
+  text: |-
+    A posição dos adjetivos em inglês
+
+    Em inglês, o adjetivo vem antes do substantivo, ao contrário do que acontece normalmente em português. Dizemos "a red car", e não "a car red".
+
+    Além disso, os adjetivos não vão para o plural. Por isso, o correto é "two blue cars", e nunca "two blues cars".
+
+    Quando usamos varios adjetivos juntos, existe uma ordem preferida: opinião, tamanho, idade, forma, cor, origem, material e propósito. Por exemplo:
+    - a beautiful old Italian car
+    - a small round wooden table
+    - a big black leather bag
+
+    Na prática, raramente usamos mais de três adjetivos seguidos, então não é necessário decorar a lista inteira. Basta se acostumar com as combinações mais frequentes.
+
+    Os falantes nativos percebe na hora quando a ordem está errada, mesmo sem saber explicar a regra.
+  errors:
+    - { original: "varios", correction: "vários", type: accent }
+    - { original: "nativos percebe", correction: "nativos percebem", type: agreement }
+  traps: ["a car red", "two blues cars"]
+
+- id: 55-solar-system
+  text: |-
+    The Solar System
+
+    Our solar system is made up of the Sun and everything that orbits around it, including eight planets, their moons, and millions of asteroids and comets.
+
+    The four planets closest to the Sun, Mercury, Venus, Earth and Mars, are called rocky planets. They are small and have solid surfaces. The outer planets, Jupiter, Saturn, Uranus and Neptune, are much larger and are made mostly of gas and ice.
+
+    Jupiter is the biggest planet. It's so large that more than a thousand Earths could fit inside it. Saturn is famous for it's beautiful rings, which are made of ice and rock.
+
+    Pluto was considered the ninth planet untill 2006, when scientists reclassified it as a dwarf planet. Scientists continues to discover new objects at the edge of the solar system every year.
+  errors:
+    - { original: "it's beautiful", correction: "its beautiful", type: word_choice }
+    - { original: "untill", correction: "until", type: spelling }
+    - { original: "Scientists continues", correction: "Scientists continue", type: agreement }
+
+- id: 56-proofreading-material
+  text: |-
+    Erros comuns em português que também aparecem nas aulas
+
+    Quem ensina inglês também precisa escrever bem em português, já que as explicações, os e-mails e os materiais são na nossa lingua.
+
+    Alguns erros aparecem com frequência em textos de professores:
+    - confundir "mas" e "mais";
+    - esquecer a crase em expressões como "às vezes";
+    - errar a concordância com o verbo "haver".
+
+    Por isso, sempre revise o material antes de enviar para os alunos. Leia em voz alta, de preferência depois de algumas horas, quando o texto já não está tão fresco na sua cabeça.
+
+    Uma boa revisão evita muitos constrangimentos, e os alunos percebem quando o professor se preocupa com os detalhes. Afinal, ninguém quer receber uma apostila cheia de erros, não é mesmo? A vezes, um único erro faz o aluno duvidar de todo o conteudo.
+  errors:
+    - { original: "lingua", correction: "língua", type: accent }
+    - { original: "A vezes", correction: "Às vezes", type: accent }
+    - { original: "conteudo", correction: "conteúdo", type: accent }
+
+- id: 57-at-the-doctors
+  text: |-
+    At the Doctor's
+
+    Doctor: Good morning. What seems to be the problem?
+    Patient: I've had a terrible headache for three days, and I feel very tired.
+    Doctor: Do you have a fever?
+    Patient: Yes, a little. Yesterday night it was 38 degrees.
+    Doctor: Have you taken any medicine?
+    Patient: Only some painkillers, but they didn't help much.
+    Doctor: Let me check you're throat. Open your mouth, please. Hmm, it's a bit red. I think you has a viral infection.
+    Patient: Is it serious?
+    Doctor: No, don't worry. You need to rest, drink plenty of water and take this medicine twice a day. If you don't feel better in three days, come back and see me.
+    Patient: Thank you, doctor. Do I need a sick note for work?
+    Doctor: Of course. I'll write one for you right now.
+  errors:
+    - { original: "Yesterday night", correction: "Last night", type: word_choice }
+    - { original: "you're throat", correction: "your throat", type: word_choice }
+    - { original: "you has", correction: "you have", type: agreement }
+
+- id: 58-say-tell
+  text: |-
+    Say ou tell?
+
+    Os dois verbos significam "dizer", mas funcionam de forma diferente.
+
+    Usamos "tell" quando mencionamos a pessoa com quem falamos, logo depois do verbo:
+    - She told me the truth.
+    - Can you tell us a story?
+
+    Usamos "say" quando não mencionamos a pessoa, ou quando ela vem depois da preposição "to":
+    - He said that he was tired.
+    - She said goodbye to everyone.
+
+    Por isso, frases como "She said me the truth" e "He told that he was tired" estão incorretas.
+
+    Algumas expressões fixas sempre usam "tell": tell the truth, tell a lie, tell a joke e tell the time. Já "say" aparece em expressões como say hello, say sorry e say a prayer.
+  traps: ["She said me the truth", "He told that he was tired"]
+
+- id: 59-procrastinating
+  text: |-
+    How I Stopped Procrastinating
+
+    For years, I was the queen of procrastination. I always left everything to the last minute, and than I felt stressed and guilty. Last year, I decided to change, and these three habits really helped me.
+
+    First, I started breaking big tasks into small steps. Writing a whole report seems scary, but writing one paragraph is easy.
+
+    Second, I began using a timer. I work for 25 minutes and then take a five-minute break. It's suprising how much I can do in such a short time.
+
+    Third, I put my phone in another room while I work. At first it was hard, but now I don't even miss it.
+
+    I'm not perfect, but I'm much more productive then before. If I could do it, anyone can.
+  errors:
+    - { original: "and than I", correction: "and then I", type: word_choice }
+    - { original: "suprising", correction: "surprising", type: spelling }
+    - { original: "productive then", correction: "productive than", type: word_choice }
+
+- id: 60-passive-voice
+  text: |-
+    Voz passiva
+
+    Usamos a voz passiva quando o foco está na ação ou em quem a recebe, e não em quem a pratica. A estrutura básica é: verbo to be + particípio passado.
+
+    - Active: Shakespeare wrote Hamlet.
+    - Passive: Hamlet was written by Shakespeare.
+
+    O verbo to be muda de acordo com o tempo verbal:
+    - The house is cleaned every day.
+    - The bridge was built in 1990.
+    - The results will be announced tomorrow.
+    - The letters have been sended already.
+
+    Nem sempre é necessário dizer quem fez a ação. Em "My car was stolen", o importante é o que aconteceu, e não quem roubou.
+
+    A voz passiva é muito comum em textos cientificos, notícias e documentos formais.
+  errors:
+    - { original: "sended", correction: "sent", type: grammar }
+    - { original: "cientificos", correction: "científicos", type: accent }
+
+- id: 61-flooding-news
+  text: |-
+    Heavy Rain Causes Flooding in Coastal Towns
+
+    Several towns along the coast were flooded on Tuesday after more than 200 millimetres of rain fell in less than 24 hours. Hundreds of residents had to leave there homes, and many roads were closed.
+
+    Emergency teams worked through the night to rescue people trapped in their houses. "The water rised very quickly," said one resident. "In less than an hour, it was up to my knees."
+
+    The weather service has warned that more rain is expected over the weekend. Authorities are asking people to avoid unnecessary travel and to stay away from rivers.
+
+    No one were seriously injured, but the damage to homes and businesses is estimated at several million pounds.
+  errors:
+    - { original: "leave there homes", correction: "leave their homes", type: word_choice }
+    - { original: "rised", correction: "rose", type: grammar }
+    - { original: "No one were", correction: "No one was", type: agreement }
+  traps: ["millimetres"]
+
+- id: 62-flashcards
+  text: |-
+    Como usar flashcards para aprender vocabulário
+
+    Os flashcards são cartões com uma palavra ou expressão de um lado e o significado do outro. Eles funcionam muito bem porque obrigam o cérebro a lembrar a informação, em vez de apenas reconhecê-la.
+
+    Para aproveitar melhor essa técnica, siga algumas regras:
+
+    - Coloque frases completas, e não palavras soltas. É mais facil lembrar "I'm looking for a job" do que "look for".
+    - Revise os cartões em intervalos cada vez maiores: depois de um dia, de três dias, de uma semana.
+    - Não crie cartões demais de uma vez. Aprender dez ou quinze palavras novas por dia já é ótimo.
+
+    Existem aplicativos gratuitos que faz esse controle automaticamente, mas cartões de papel também funciona muito bem.
+  errors:
+    - { original: "facil", correction: "fácil", type: accent }
+    - { original: "gratuitos que faz", correction: "gratuitos que fazem", type: agreement }
+    - { original: "também funciona", correction: "também funcionam", type: agreement }
+
+- id: 63-museum-info
+  text: |-
+    Visitor Information
+
+    The City Art Museum is open from Tuesday to Sunday, from 10 a.m. to 6 p.m. On Thursdays, the museum stays open until 9 p.m., and entry is free after 5 p.m.
+
+    Tickets cost $15 for adults and $8 for students and seniors. Children under 12 enter for free. You can buy tickets online or at the main entrance.
+
+    Photography is allowed in most galleries, but flash and tripods are not permitted. Large bags and backpacks must be left in the cloakroom on the ground floor.
+
+    Guided tours in English and Spanish start every hour from the main hall. The museum café, located on the second floor, serves light meals, cakes and drinks.
+
+    For more information, please visit our website or speak to a member of staff.
+
+- id: 64-irregular-verbs
+  text: |-
+    Verbos irregulares no Simple Past
+
+    A maioria dos verbos em inglês forma o passado com -ed: work → worked, play → played. Mas alguns dos verbos mais usados são irregulares, e cada um tem uma forma própria.
+
+    Veja alguns exemplos importantes:
+    - go → went
+    - see → saw
+    - buy → bought
+    - bring → brought
+    - catch → catched
+    - write → wrote
+    - think → thought
+
+    Muitas crianças nativas dizem coisas como "I goed" ou "she buyed", aplicando a regra do -ed a todos os verbos. Os alunos estrangeiros faz a mesma coisa, e isso é um sinal de que estão aprendendo o padrão.
+
+    A melhor forma de memorizar é usar os verbos em frases do seu dia a dia, em vez de decorar listas enormes.
+  errors:
+    - { original: "catched", correction: "caught", type: grammar }
+    - { original: "estrangeiros faz", correction: "estrangeiros fazem", type: agreement }
+  traps: ["I goed", "she buyed"]
+
+- id: 65-remote-work
+  text: |-
+    The Pros and Cons of Remote Work
+
+    Since the pandemic, millions of people has started working from home. For many of them, it was a positive change. They save time and money on transport, and they can organize their day more flexibly.
+
+    However, remote work also has disadvantages. Some workers feel lonely and miss the contact with there colleagues. Others find it difficult to separate work from personal life, especially when they don't have a quiet place to work.
+
+    Companies are also adapting. Many now offer hybrid models, where employees go to the office two or three days a week. This allows people to enjoy the best of both worlds.
+
+    In conclusion, remote work is here to stay, but it requires discipline, good comunication and clear rules for it to work well for everyone. Each person need to find the balance that works for them.
+  errors:
+    - { original: "people has started", correction: "people have started", type: agreement }
+    - { original: "there colleagues", correction: "their colleagues", type: word_choice }
+    - { original: "comunication", correction: "communication", type: spelling }
+    - { original: "Each person need", correction: "Each person needs", type: agreement }
+
+- id: 66-introducing-yourself
+  text: |-
+    Como se apresentar em inglês
+
+    Em uma primeira conversa, é comum dizer o nome, de onde você é e o que faz. Veja um exemplo simples:
+
+    "Hi! My name is Júlia. I'm from Recife, in northeastern Brazil. I'm a nurse, and I work at a public hospital. In my free time, I like cooking and going to the beach."
+
+    Repare em alguns detalhes:
+    - Para profissões, usamos o artigo "a" ou "an": I'm a nurse, I'm an engineer.
+    - Para falar de gostos, podemos usar o verbo no -ing depois de "like": I like cooking.
+    - Para a cidade de origem, usamos "from": I'm from Recife.
+
+    Depois de se apresentar, uma boa forma de continuar a conversa é fazer uma pergunta para a outra pessoa: "What about you?"
+
+- id: 67-birthday-surprise
+  text: |-
+    The Birthday Surprise
+
+    Last friday was my sister's birthday, and we decided to organize a surprise party for her. My mom baked a huge chocolate cake, and my dad decorated the living room with balloons.
+
+    We invited all her friends from school. They arrived at seven o'clock and hid in the kitchen. When my sister came home and turn on the lights, everyone shouted "Surprise!" She was so shocked that she started to laugh and cry at the same time.
+
+    We played games, danced and ate a lot of cake. At the end of the night, my sister said it was the best birthday of her life. I'm so happy we did it?
+  errors:
+    - { original: "Last friday", correction: "Last Friday", type: capitalization }
+    - { original: "turn on the lights", correction: "turned on the lights", type: grammar }
+    - { original: "we did it?", correction: ["we did it!", "we did it."], type: punctuation }
+
+- id: 68-must-have-to
+  text: |-
+    Must ou have to?
+
+    Os dois expressam obrigação, mas há uma diferença sutil. "Must" geralmente indica uma obrigação que vem de quem fala, enquanto "have to" indica uma obrigação externa, como uma regra ou lei.
+
+    - I must call my mother tonight. (eu acho importante)
+    - I have to wear a uniform at work. (é uma regra da empresa)
+
+    Na negativa, a diferença fica maior:
+    - You mustn't smoke here. (é proibido)
+    - You don't have to come. (não é necessário)
+
+    Outro ponto importante: "must" não tem forma no passado. Para falar de obrigações passadas, usamos "had to": Yesterday I musted work late.
+
+    Na prática, os americanos usa "have to" com muito mais frequência do que "must" na fala do dia a dia.
+  errors:
+    - { original: "I musted work", correction: "I had to work", type: grammar }
+    - { original: "americanos usa", correction: "americanos usam", type: agreement }
+
+- id: 69-headphones-review
+  text: |-
+    Review: SoundMax Wireless Headphones ★★★★☆
+
+    I bought these headphones last month, and overall I'm very satisfied. The sound quality is excellent, specially for the price. The bass is strong but not exaggerated, and the voices sound clear.
+
+    The battery last about 30 hours, which is more than enough for a week of commuting. They are also very comfortable; I can wear them for hours without any pain.
+
+    The only thing I didn't like is the app. It's confusing and it crashes sometimes. I also wish the case were a bit smaller, because it doesn't fit in my backpack's front pocket.
+
+    Would I recommend them? Definitely. If your looking for good headphones without spending a fortune, these are a great choice.
+  errors:
+    - { original: "specially", correction: "especially", type: word_choice }
+    - { original: "battery last", correction: "battery lasts", type: agreement }
+    - { original: "your looking", correction: "you're looking", type: word_choice }
+
+- id: 70-more-false-friends
+  text: |-
+    Mais falsos cognatos
+
+    Além dos clássicos, existem outros falsos cognatos que causam confusão em situações do dia a dia:
+
+    - "Exquisite" significa "requintado", e não "esquisito".
+    - "Parents" significa "pais", e não "parentes" (relatives).
+    - "Lunch" é "almoço", e não "lanche" (snack).
+    - "College" geralmente é "faculdade", e não "colégio".
+    - "Fabric" significa "tecido", e não "fábrica" (factory).
+
+    Imagine um aluno dizendo "I have many parents in São Paulo" para falar dos tios e primos. O nativo vai ficar bem confuso!
+
+    Por isso, sempre que encontrar uma palavra parecida com o portugûes, confirme o significado antes de usa-la. Uma consulta rápida ao dicionário evita muitos mal-entendidos.
+  errors:
+    - { original: "portugûes", correction: "português", type: accent }
+    - { original: "usa-la", correction: "usá-la", type: accent }
+  traps: ["I have many parents in São Paulo"]
+
+- id: 71-bookshelf-assembly
+  text: |-
+    Assembly Instructions: Bookshelf Model B2
+
+    Before you start, check that all the parts is in the box. You will need a screwdriver and about 30 minutes.
+
+    1. Place the two side panels on the floor, with the holes facing up.
+    2. Attach the top and bottom panels using the long screws (A). Don't tighten them completly yet.
+    3. Slide the back panel into the grooves on the side panels.
+    4. Insert the shelves and fix them with the small screws (B).
+    5. Now tighten all the screws and stand the bookshelf up careful.
+
+    Warning: To prevent the bookshelf from falling, always fix it to the wall using the bracket included. Do not climb on the shelves. Keep small parts away from children.
+  errors:
+    - { original: "parts is", correction: "parts are", type: agreement }
+    - { original: "completly", correction: "completely", type: spelling }
+    - { original: "up careful", correction: "up carefully", type: grammar }
+
+- id: 72-adult-learners
+  text: |-
+    Por que é tão difícil aprender inglês depois de adulto?
+
+    Muita gente acredita que adultos não conseguem aprender um novo idioma com fluência. Isso não é verdade. Adultos tem algumas vantagens importantes, como disciplina, objetivos claros e mais conhecimento sobre o mundo.
+
+    O que dificulta, na maioria das vezes, é a falta de tempo e o medo de errar. Depois de uma certa idade, as pessoas ficam com vergonha de falar errado na frente dos outros, e isso atrapalha muito o progresso.
+
+    Por isso, é importante encontrar um ambiente seguro para praticar, onde os erros sejam vistos como parte natural do aprendisado. Um bom professor sabe corrigir sem constranger o aluno.
+
+    Além disso, vale lembrar que o objetivo é a comunicação, e não a perfeição. Mesmo os nativos comete erros o tempo todo, e nem por isso deixam de se comunicar.
+  errors:
+    - { original: "Adultos tem", correction: "Adultos têm", type: accent }
+    - { original: "aprendisado", correction: "aprendizado", type: spelling }
+    - { original: "nativos comete", correction: "nativos cometem", type: agreement }
+
+- id: 73-lisbon
+  text: |-
+    Lisbon
+
+    Lisbon is the capital and largest city of Portugal. It is located on the Atlantic coast, where the Tagus River meets the ocean. With it's colourful buildings, narrow streets and famous yellow trams, it is one of the most charming cities in Europe.
+
+    The city was almost completely destroyed by a terrible earthquake in 1755. After the disaster, large parts of the centre were rebuilt with wide, straight streets, which can still be seen today in the Baixa district.
+
+    Lisbon is also known for fado, a traditional style of music full of emotion and nostalgia. Visitors can listen to fado in small restaurants in the old neighbourhood of Alfama.
+
+    In recent years, the city have become a popular destination for tourists and digital nomads, thanks to it's mild climate and relatively low cost of living.
+  errors:
+    - { original: "it's colourful", correction: "its colourful", type: word_choice }
+    - { original: "city have become", correction: "city has become", type: agreement }
+    - { original: "it's mild", correction: "its mild", type: word_choice }
+  traps: ["colourful", "centre", "neighbourhood"]
+
+- id: 74-too-enough
+  text: |-
+    Too e enough
+
+    "Too" significa "demais" e vem antes do adjetivo. Ele indica que algo passou do limite e geralmente tem um sentido negativo:
+    - This coffee is too hot. I can't drink it.
+    - He is too young to drive.
+
+    "Enough" significa "suficiente" e vem depois do adjetivo, mas antes do substantivo:
+    - She isn't old enough to vote.
+    - We don't have enough chairs for everyone.
+
+    Cuidado para não confundir "too" com "very". Dizer "The movie was too good" soa estranho para muitos professores, porque "too" sugere um problema. O mais natural seria "The movie was very good".
+
+    Também é importante não colocar "enough" antes do adjetivo: "enough old" está errado.
+  traps: ["The movie was too good", "enough old"]
+
+- id: 75-email-teacher
+  text: |-
+    Dear Mrs. Thompson,
+
+    My name is Daniel Ferreira, and I'm the father of Sofia, who is in you're fourth-grade class. I'm writing because Sofia will not be able to attend school next Monday and Tuesday. We need to travel to Porto Alegre for a family emergency.
+
+    Could you please let me know what she will miss on those two days? We would like to help her catch up with the homework while we are away.
+
+    Also, I wanted to thank you for all your attention this year. Sofia loves your classes and always come home excited to tell us what she learned.
+
+    Please let me know if there is any problem with her absense.
+
+    Kind regards,
+    Daniel Ferreira
+  errors:
+    - { original: "you're fourth-grade", correction: "your fourth-grade", type: word_choice }
+    - { original: "always come home", correction: "always comes home", type: agreement }
+    - { original: "absense", correction: "absence", type: spelling }
+
+- id: 76-reported-speech
+  text: |-
+    Reported speech: contando o que alguém disse
+
+    Quando contamos o que outra pessoa falou, geralmente "voltamos" um tempo verbal. Veja os exemplos:
+
+    - "I am tired." → She said she was tired.
+    - "I will help you." → He said he would help me.
+    - "We have finished." → They said they had finish.
+    - "I can swim." → She said she could swim.
+
+    Também mudamos os pronomes e algumas expressões de tempo. "Tomorrow" vira "the next day", e "yesterday" vira "the day before".
+
+    Na conversa informal, porém, nem sempre os nativos faz essas mudanças, principalmente quando a informação continua verdadeira.
+
+    Esse conteúdo costuma aparecer em provas e exames internacionais, então vale apena praticar.
+  errors:
+    - { original: "had finish", correction: "had finished", type: grammar }
+    - { original: "nativos faz", correction: "nativos fazem", type: agreement }
+    - { original: "vale apena", correction: "vale a pena", type: spelling }
+
+- id: 77-vocabulary-context
+  text: |-
+    Learning Vocabulary in Context
+
+    Memorizing long lists of words is one of the least effective ways to learn vocabulary. Most learners forget the majority of the words within a few days because they never see or use them again.
+
+    A better approach is to learn words in context. When you read an article or watch a video, pay attention to the words that appear around the new word. These "word partners" show you how the word is really used.
+
+    For example, instead of learning just "decision", learn "make a decision" and "a difficult decision". Instead of "attention", learn "pay attention to".
+
+    Finally, try to use new words as soon as possible, in conversations or in writing. The more you use a word, the easier it becomes to remember it.
+
+- id: 78-present-continuous
+  text: |-
+    Present Continuous
+
+    Usamos o Present Continuous para falar de ações que estão acontecendo agora ou em um período atual. A estrutura é: verbo to be + verbo com -ing.
+
+    - I am studying English right now.
+    - She is working from home this week.
+    - They are playing in the garden.
+
+    Alguns verbos, chamados de stative verbs, normalmente não são usados nessa forma, porque expressam estados e não ações. Exemplos: know, like, want, believe, understand.
+
+    Por isso, dizemos "I know the answer", e não "I am knowing the answer".
+
+    Atenção à ortografia: verbos terminados em -e perdem o e (make → making), e verbos curtos que terminam em consoante-vogal-consoante dobra a última letra (run → running, swim → swiming).
+  errors:
+    - { original: "dobra a última", correction: "dobram a última", type: agreement }
+    - { original: "swiming", correction: "swimming", type: spelling }
+  traps: ["I am knowing the answer"]
+
+- id: 79-checking-in
+  text: |-
+    Checking In
+
+    Receptionist: Good afternoon, welcome to the Harbour Hotel. How can I help you?
+    Guest: Hi, I have a reservation for three nights. The name is Oliveira.
+    Receptionist: Let me see... Yes, a double room from today until Friday. Could I see your passport, please?
+    Guest: Sure, here you are.
+    Receptionist: Thank you. Breakfast is served from 7 to 10 in the restaurant on the first floor. Your room is 214, on the second floor.
+    Guest: Great. Is there wi-fi in the room?
+    Receptionist: Yes, the password is on the card with your key. If you needs anything else, just call reception by dialling 9.
+    Guest: Perfect. What time is check-out?
+    Receptionist: Check-out is at 11 a.m. Enjoy you're stay!
+  errors:
+    - { original: "you needs", correction: "you need", type: agreement }
+    - { original: "you're stay", correction: "your stay", type: word_choice }
+  traps: ["Harbour", "dialling"]
+
+- id: 80-job-interview-tips
+  text: |-
+    Dicas para uma entrevista de emprego em inglês
+
+    Fazer uma entrevista em outro idioma pode ser assustador, mas com preparação é possível se sair muito bem.
+
+    Antes da entrevista, pesquise sobre a empresa e prepare respostas para as perguntas mais comuns, como "Tell me about yourself" e "What are your strengths and weaknesses?". Treine em voz alta, de preferência com alguém que possa dar feedback.
+
+    Durante a entrevista, fale devagar e com calma. Se não entender uma pergunta, não tenha medo de pedir que repitam: "Sorry, could you repeat the question, please?" Isso é muito melhor do que responder algo que não tem relação com o que foi perguntado.
+
+    No final, agradeça pela oportunidade e faça pelo menos uma pergunta sobre a vaga ou sobre a equipe.
+
+- id: 81-bees-honey
+  text: |-
+    How Do Bees Make Honey?
+
+    Bees are among the most important insects on the planet. Besides producing honey, they pollinate many of the plants that we use for food.
+
+    To make honey, worker bees visit thousands of flowers and collect nectar, a sweet liquid. They store the nectar in a special stomach and carry it back to the hive. There, other bees chews the nectar and pass it from mouth to mouth, which slowly transforms it into honey.
+
+    The bees then deposit the honey in wax cells and fan it with they're wings to evaporate the water. When the honey is ready, they seal the cells with wax.
+
+    A single bee produces only about a twelfth of a teaspoon of honey in it's whole life. That is why a strong colony needs tens of thousands of bees to survive the winter. Unfortunately, bee populations is declining around the world.
+  errors:
+    - { original: "bees chews", correction: "bees chew", type: agreement }
+    - { original: "they're wings", correction: "their wings", type: word_choice }
+    - { original: "it's whole", correction: "its whole", type: word_choice }
+    - { original: "populations is", correction: "populations are", type: agreement }
+
+- id: 82-translation-exercise
+  text: |-
+    Exercício de tradução
+
+    Traduza as frases abaixo para o inglês. Atenção: elas foram escolhidas porque os alunos costuma traduzi-las palavra por palavra, o que gera erros como "I have 30 years" ou "Me give a water".
+
+    1. Eu tenho 30 anos.
+    2. Me dá uma água, por favor?
+    3. Faz calor hoje.
+    4. Eu estou com fome.
+
+    Depois, compare suas respostas com a correção que está no final da apostila. Se você errou alguma, não se preocupe: anote o erro e tente entender porque ele aconteceu.
+
+    Correção:
+    1. I'm 30 years old.
+    2. Can I have some water, please?
+    3. It's hot today.
+    4. I'm hungry.
+  errors:
+    - { original: "alunos costuma", correction: "alunos costumam", type: agreement }
+    - { original: "entender porque", correction: "entender por que", type: spelling }
+  traps: ["I have 30 years", "Me give a water", "Me dá uma água"]
+
+- id: 83-printing-press
+  text: |-
+    The Invention of the Printing Press
+
+    Around 1440, a German goldsmith named Johannes Gutenberg invented the printing press with movable type. Before this invention, books was copied by hand, usually by monks, and a single book could take months or even years to complete.
+
+    Gutenberg's machine allowed books to be produced much faster and more cheaply. His most famous work, the Gutenberg Bible, was printed in the 1450s, and around 180 copies were made.
+
+    The printing press spread quickly across Europe. By 1500, there were printing shops in more then 200 cities. As books became more accessible, more people learned to read, and new ideas spreaded faster than ever before.
+
+    Many historians consider the printing press one of the most important inventions in human history.
+  errors:
+    - { original: "books was", correction: "books were", type: agreement }
+    - { original: "more then", correction: "more than", type: word_choice }
+    - { original: "spreaded", correction: "spread", type: grammar }
+
+- id: 84-prepositions-mistakes
+  text: |-
+    Common Mistakes with Prepositions
+
+    Brazilian learners often translate prepositions directly from Portuguese, which leads to some typical mistakes. Here are a few of them:
+
+    Wrong: It depends of the weather.
+    Right: It depends on the weather.
+
+    Wrong: I'm married with a doctor.
+    Right: I'm married to a doctor.
+
+    Wrong: She arrived in the airport at 6.
+    Right: She arrived at the airport at 6.
+
+    Wrong: We talked about it in the phone.
+    Right: We talked about it in the phone.
+
+    The best way to avoid these mistakes is to learn verbs and adjectives together with there prepositions, as a single block.
+  errors:
+    - { original: "in the phone", correction: "on the phone", type: grammar, line: 15 }
+    - { original: "there prepositions", correction: "their prepositions", type: word_choice }
+  traps: ["depends of the weather", "married with a doctor", "arrived in the airport", "in the phone"]
+
+- id: 85-womens-football
+  text: |-
+    The Rise of Women's Football
+
+    Women's football has grown enormously in the last decade. In 2023, the Women's World Cup in Australia and New Zealand attracted almost two million fans to the stadiums, and millions more watched on TV.
+
+    For a long time, female players received much less attention and money than men. In some countries, women was even banned from playing in official stadiums for decades. In Brazil, for example, a law prohibited women from playing football until 1979.
+
+    Today, the situation is changing. Big clubs are investing in women's teams, and players like Marta has become global icons. However, there is still a huge diference in salaries between male and female athletes.
+
+    Many believe that, with more investment and visibility, the gap will continue to close.
+  errors:
+    - { original: "women was", correction: "women were", type: agreement }
+    - { original: "Marta has become", correction: "Marta have become", type: agreement }
+    - { original: "diference", correction: "difference", type: spelling }
+
+- id: 86-british-vs-american
+  text: |-
+    Inglês britânico x inglês americano
+
+    Muitos alunos pergunta qual sotaque devem aprender. A resposta é simples: escolha o que você mais gosta ou o que for mais útil para seus objetivos. Os dois são corretos e amplamente compreendidos.
+
+    Além da pronúncia, há diferenças de vocabulário e de ortografia:
+    - apartment (EUA) / flat (Reino Unido)
+    - elevator (EUA) / lift (Reino Unido)
+    - color (EUA) / colour (Reino Unido)
+    - center (EUA) / centre (Reino Unido)
+
+    O importante é manter a coerência dentro de um mesmo texto. Misturar "color" e "colour" no mesmo e-mail pode passar uma impressão de descuido.
+
+    No Brasil, o inglês americano é mais comum nas escolas por causa da influencia dos filmes, das séries e da música. Mas isso esta mudando com a popularização de conteúdos britânicos nas plataformas de streaming.
+  errors:
+    - { original: "alunos pergunta", correction: "alunos perguntam", type: agreement }
+    - { original: "influencia", correction: "influência", type: accent }
+    - { original: "esta mudando", correction: "está mudando", type: accent }
+  traps: ["colour", "centre"]

@@ -1,0 +1,20 @@
+[project]
+name = "wings-review-eval"
+version = "0.1.0"
+description = "LLM eval: proofreading English-teaching material (pt-BR + en) through OpenRouter"
+readme = "README.md"
+authors = [
+    { name = "Lucas Dias", email = "lucassampaiodias@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "pyyaml>=6.0.4",
+]
+
+[project.scripts]
+review-eval = "wings_review_eval:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

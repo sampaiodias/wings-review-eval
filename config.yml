@@ -1,0 +1,89 @@
+api_base: https://openrouter.ai/api/v1
+api_key_env: OPEN_ROUTER_KEY   # name of the env var holding the API key
+dataset: data/dataset.yml
+prompt: prompt.md
+results_dir: results
+runs: 3            # runs per eval; results are reported as mean ± std
+concurrency: 6
+retries: 2
+default_model: deepseek-v4-flash
+
+# Each model: OpenRouter id + params sent as-is in the request body.
+# structured_output: true uses json_schema (strict); false uses json_object.
+models:
+  deepseek-v4-flash:
+    id: deepseek/deepseek-v4-flash
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: low }
+      provider: { sort: price }   # route to the cheapest provider
+      usage: { include: true }    # make sure usage.cost comes back
+
+  deepseek-v4-flash-high:
+    id: deepseek/deepseek-v4-flash
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 16000
+      reasoning: { effort: high }
+      provider: { sort: price }
+      usage: { include: true }
+
+  deepseek-v4.1-flash:
+    id: deepseek/deepseek-v4.1-flash
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: low }
+      provider: { sort: price }
+      usage: { include: true }
+
+  deepseek-v4.1-flash-medium:
+    id: deepseek/deepseek-v4.1-flash
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: medium }
+      provider: { sort: price }
+      usage: { include: true }
+
+  gpt-6-luna:
+    id: openai/gpt-6-luna
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: low }
+      provider: { sort: price }
+      usage: { include: true }
+
+  gpt-6-luna-medium:
+    id: openai/gpt-6-luna
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: medium }
+      provider: { sort: price }
+      usage: { include: true }
+
+  gemini-3.8-flash:
+    id: google/gemini-3.8-flash
+    structured_output: true
+    params:
+      temperature: 0
+      seed: 42
+      max_tokens: 8000
+      reasoning: { effort: low }
+      provider: { sort: price }
+      usage: { include: true }
